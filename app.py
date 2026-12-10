@@ -178,7 +178,7 @@ HTML_TEMPLATE = """
         .container {
             max-width: 1400px;
             margin: 40px auto;
-            padding: 0 40x;
+            padding: 0 40px;
         }
         .section-title {
             font-size: 22px;
