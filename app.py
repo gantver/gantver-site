@@ -222,7 +222,48 @@ HTML_TEMPLATE = """
         .btn:hover {
             background-color: #b31212;
         }
-    </style>
+        /* --- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ --- */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+            .logo-area {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .logo-subtext {
+                border-left: none;
+                padding-left: 0;
+                margin-left: 0;
+                text-align: center;
+            }
+            .header-social {
+                width: 100%;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav-bar {
+                padding: 15px 20px;
+                overflow-x: auto; /* Позволяет меню скроллиться вбок, если не влезает */
+                white-space: nowrap;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .container {
+                padding: 0 20px;
+                margin: 20px auto;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+            .post {
+                padding: 15px;
+            }
+        }    </style>
 </head>
 <body>
 
