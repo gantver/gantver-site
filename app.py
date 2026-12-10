@@ -170,9 +170,9 @@ HTML_TEMPLATE = """
         }
         /* Контентная часть */
         .container {
-            max-width: 1000px;
+            max-width: 1400px;
             margin: 40px auto;
-            padding: 0 20px;
+            padding: 0 40x;
         }
         .section-title {
             font-size: 22px;
