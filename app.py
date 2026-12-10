@@ -74,6 +74,9 @@ HTML_TEMPLATE = """
             align-items: center;
             padding: 15px 40px;
             border-bottom: 1px solid var(--header-border);
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
         }
         .logo-area {
             display: flex;
