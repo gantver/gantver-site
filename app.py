@@ -150,7 +150,7 @@ HTML_TEMPLATE = """
 
         /* Навигация */
         .nav-bar {
-            display: flex;
+             display: flex;
             justify-content: flex-start;
             align-items: center;
             padding: 15px 40px;
@@ -158,6 +158,9 @@ HTML_TEMPLATE = """
             font-size: 14px;
             font-weight: 500;
             text-transform: uppercase;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
         }
         .nav-links {
             display: flex;
