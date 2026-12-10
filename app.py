@@ -2,7 +2,6 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
-# Твои посты
 posts = [
     {
         "title": "Мой первый стрим на AKS Poker!",
@@ -29,15 +28,42 @@ HTML_TEMPLATE = """
     <title>gantver1.com | Блог одного игрока в покер</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
+        /* --- СВЕТЛАЯ ТЕМА (по умолчанию) --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --header-border: #eaeaea;
+            --logo-text: #111;
+            --logo-subtext: #666;
+            --nav-text: #111;
+            --post-border: #eaeaea;
+            --post-title: #111;
+            --date-color: #888;
+        }
+
+        /* --- ТЕМНАЯ ТЕМА --- */
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --header-border: #333333;
+            --logo-text: #ffffff;
+            --logo-subtext: #aaaaaa;
+            --nav-text: #e0e0e0;
+            --post-border: #333333;
+            --post-title: #ffffff;
+            --date-color: #888888;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s, color 0.3s; /* Плавный переход при смене темы */
         }
         body {
             font-family: 'Roboto', sans-serif;
-            background-color: #ffffff;
-            color: #333333;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
             font-size: 15px;
         }
@@ -47,7 +73,7 @@ HTML_TEMPLATE = """
             justify-content: space-between;
             align-items: center;
             padding: 15px 40px;
-            border-bottom: 1px solid #eaeaea;
+            border-bottom: 1px solid var(--header-border);
         }
         .logo-area {
             display: flex;
@@ -59,35 +85,35 @@ HTML_TEMPLATE = """
             height: 45px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #eaeaea;
+            border: 2px solid var(--header-border);
         }
         .logo-text {
             font-size: 24px;
             font-weight: 800;
             letter-spacing: -1px;
-            color: #111;
+            color: var(--logo-text);
         }
         .logo-subtext {
             font-size: 13px;
-            color: #666;
+            color: var(--logo-subtext);
             margin-left: 5px;
             font-weight: 400;
-            border-left: 1px solid #ccc;
+            border-left: 1px solid var(--header-border);
             padding-left: 15px;
         }
         
-        /* Блок социальных сетей */
+        /* Блок социальных сетей и переключателя */
         .header-social {
             display: flex;
             align-items: center;
-            gap: 20px; /* Расстояние между ссылками */
+            gap: 20px;
         }
         .social-link {
             display: flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            color: #111;
+            color: var(--nav-text);
             font-weight: 700;
             font-size: 16px;
             transition: opacity 0.2s;
@@ -99,9 +125,25 @@ HTML_TEMPLATE = """
             width: 24px;
             height: 24px;
         }
-        /* Цвета иконок */
         .tg-icon { fill: #0088cc; }
-        .kick-icon { fill: #53fc18; } /* Фирменный зеленый цвет Kick */
+        .kick-icon { fill: #53fc18; }
+
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--nav-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+        .theme-toggle svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
 
         /* Навигация */
         .nav-bar {
@@ -109,7 +151,7 @@ HTML_TEMPLATE = """
             justify-content: flex-start;
             align-items: center;
             padding: 15px 40px;
-            border-bottom: 1px solid #eaeaea;
+            border-bottom: 1px solid var(--header-border);
             font-size: 14px;
             font-weight: 500;
             text-transform: uppercase;
@@ -120,7 +162,7 @@ HTML_TEMPLATE = """
         }
         .nav-links a {
             text-decoration: none;
-            color: #111;
+            color: var(--nav-text);
             transition: color 0.2s;
         }
         .nav-links a:hover {
@@ -141,23 +183,23 @@ HTML_TEMPLATE = """
         }
         /* Карточки постов */
         .post {
-            border: 1px solid #eaeaea;
+            border: 1px solid var(--post-border);
             padding: 25px;
             margin-bottom: 25px;
             border-radius: 4px;
             transition: box-shadow 0.2s;
         }
         .post:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         .post h2 {
             margin-bottom: 10px;
             font-size: 20px;
-            color: #111;
+            color: var(--post-title);
         }
         .date {
             font-size: 13px;
-            color: #888;
+            color: var(--date-color);
             margin-bottom: 15px;
         }
         .btn {
@@ -186,7 +228,7 @@ HTML_TEMPLATE = """
             <div class="logo-subtext">Блог одного игрока в покер</div>
         </div>
         
-        <!-- Блок с соцсетями -->
+        <!-- Блок с соцсетями и темной темой -->
         <div class="header-social">
             <!-- Телеграм -->
             <a href="https://t.me/gantverrr" target="_blank" class="social-link">
@@ -203,6 +245,14 @@ HTML_TEMPLATE = """
                 </svg>
                 gantver1
             </a>
+
+            <!-- Кнопка смены темы -->
+            <button class="theme-toggle" id="theme-toggle" title="Сменить тему">
+                <svg id="theme-icon" viewBox="0 0 24 24">
+                    <!-- Иконка луны (для светлой темы) -->
+                    <path id="moon-icon" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                </svg>
+            </button>
         </div>
     </div>
 
@@ -231,6 +281,33 @@ HTML_TEMPLATE = """
 
     </div>
 
+    <!-- Скрипт переключения темы -->
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const moonIcon = document.getElementById('moon-icon');
+        const root = document.documentElement;
+
+        // Проверяем, сохранена ли тема в браузере
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            // Меняем иконку на солнце (просто меняем d атрибут пути для примера)
+            moonIcon.setAttribute('d', 'M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z');
+        }
+
+        // Обработчик клика
+        toggleBtn.addEventListener('click', () => {
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                moonIcon.setAttribute('d', 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                moonIcon.setAttribute('d', 'M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z');
+            }
+        });
+    </script>
 </body>
 </html>
 """
@@ -241,5 +318,5 @@ def home():
 
 if __name__ == '__main__':
     import os
-port = int(os.environ.get("PORT", 5000))
-app.run(host="0.0.0.0", port=port)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
